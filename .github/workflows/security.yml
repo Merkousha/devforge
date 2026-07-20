@@ -1,0 +1,37 @@
+name: Security
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 4 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  dependency-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Review dependency changes
+        uses: actions/dependency-review-action@da24556b548a50705dd671f47852072ea4c105d9
+
+  filesystem:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Scan filesystem with pinned Trivy container
+        run: docker run --rm -v "$PWD:/workspace:ro" aquasec/trivy:0.66.0 fs --exit-code 1 --severity HIGH,CRITICAL /workspace
+      - name: Reject unsafe shell and credential artifacts
+        run: |
+          ! grep -RInE --exclude='security.yml' 'curl[^|]*\|[[:space:]]*(sudo[[:space:]]+)?(ba)?sh' .
+          ! find . -type f \( -name 'id_rsa' -o -name 'id_ed25519' -o -name '*.pem' -o -name '*.key' \) -print -quit | grep -q .
+          ! grep -RIlE --exclude-dir=.git --exclude='security.yml' 'BEGIN (RSA |OPENSSH |EC )?PRIVATE KEY' . | grep -q .

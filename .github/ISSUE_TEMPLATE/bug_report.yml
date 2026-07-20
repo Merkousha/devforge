@@ -1,0 +1,33 @@
+name: Bug report
+description: Report a reproducible defect without secrets
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not include tokens, private keys, VPN URLs, or private report content."
+  - type: dropdown
+    id: version
+    attributes:
+      label: Ubuntu version
+      options: ["26.04", "24.04"]
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command
+      placeholder: "./install.sh --dry-run --profile developer"
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted logs
+      render: shell

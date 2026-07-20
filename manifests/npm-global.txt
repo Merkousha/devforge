@@ -1,0 +1,5 @@
+# Installed without sudo after mise Node activation.
+@openai/codex
+@anthropic-ai/claude-code
+@google/gemini-cli
+

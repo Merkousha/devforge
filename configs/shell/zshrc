@@ -1,0 +1,12 @@
+# Managed template for developer-bootstrap. Existing files are never silently replaced.
+export PATH="$HOME/.local/bin:$PATH"
+
+[[ -r "$HOME/.config/developer-bootstrap/aliases.zsh" ]] && source "$HOME/.config/developer-bootstrap/aliases.zsh"
+[[ -r "$HOME/.config/developer-bootstrap/functions.zsh" ]] && source "$HOME/.config/developer-bootstrap/functions.zsh"
+
+command -v mise >/dev/null 2>&1 && eval "$(mise activate zsh)"
+command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init zsh)"
+command -v starship >/dev/null 2>&1 && eval "$(starship init zsh)"
+
+autoload -Uz compinit && compinit
+

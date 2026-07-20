@@ -1,0 +1,8 @@
+# component<TAB>reason
+oh-my-zsh	Optional framework; native zsh configuration is the default
+lazydocker	Optional terminal UI for Docker
+postman	Bruno is preferred for an open-source-first API workflow
+hiddify	Optional VPN client; no configuration is imported
+masscan	High-speed scanner requiring careful authorization
+testssl.sh	TLS assessment helper for authorized targets
+

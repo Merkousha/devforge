@@ -1,0 +1,12 @@
+bootstrap-report.md
+*.developer-bootstrap.new
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+coverage/
+tmp/
+developer-bootstrap-*.tar.gz
+developer-bootstrap-*.sha256
+developer-bootstrap*.spdx.json

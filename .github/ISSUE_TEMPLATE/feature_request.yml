@@ -1,0 +1,24 @@
+name: Feature request
+description: Propose a safe, maintainable addition
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and use case
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Official package or upstream source
+      description: Include signing, checksum, privilege, and uninstall considerations.
+    validations:
+      required: true
+  - type: textarea
+    id: design
+    attributes:
+      label: Proposed idempotent behavior
+    validations:
+      required: true

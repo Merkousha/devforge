@@ -1,0 +1,5 @@
+# Kept in sync with manifests/vscode-extensions.txt.
+ms-azuretools.vscode-docker
+ms-python.python
+redhat.vscode-yaml
+

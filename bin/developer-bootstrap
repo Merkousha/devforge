@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+DB_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+export DB_ROOT
+# shellcheck source=lib/module-cli.sh
+source "$DB_ROOT/lib/module-cli.sh"
+install_err_trap
+
+usage() {
+  cat <<'EOF'
+Usage: developer-bootstrap <command> [options]
+
+Commands:
+  install     Install modules or a selected profile
+  remove      Remove tracked module-owned changes
+  verify      Verify modules (or run the legacy global check with no arguments)
+  report      Generate bootstrap-report.md
+  doctor      Run non-mutating workstation diagnostics
+  update      Update modules through their declared sources
+  uninstall   Restore or remove recorded project changes
+  info        Show module metadata
+  list        List modules, optionally by category
+  search      Search module metadata
+  dependencies Show a module's dependency order
+  status      Show module state
+  plan        Display a non-mutating operation plan
+  sources     Display package source policy from the registry
+  ssh-key     Generate an ed25519 key only when explicitly invoked
+EOF
+}
+
+command_name="${1:-}"
+[[ -n "$command_name" ]] || {
+  usage
+  exit 2
+}
+shift
+case "$command_name" in
+  install | remove | update | info | list | search | dependencies | status | plan | sources)
+    module_cli_main "$command_name" "$@"
+    ;;
+  verify)
+    if (($#)); then module_cli_main verify "$@"; else exec env DB_STANDALONE=1 "$DB_ROOT/scripts/23-healthcheck.sh"; fi
+    ;;
+  report) exec env DB_STANDALONE=1 "$DB_ROOT/scripts/24-report.sh" "$@" ;;
+  doctor) exec env DB_STANDALONE=1 "$DB_ROOT/scripts/23-healthcheck.sh" --doctor "$@" ;;
+  uninstall) exec "$DB_ROOT/uninstall.sh" "$@" ;;
+  ssh-key)
+    (($# <= 1)) || die "ssh-key accepts at most one comment argument"
+    require_non_root
+    key_path="$HOME/.ssh/id_ed25519"
+    [[ ! -e "$key_path" ]] || die "Refusing to overwrite existing key: $key_path"
+    mkdir -p "$HOME/.ssh"
+    chmod 700 "$HOME/.ssh"
+    ssh-keygen -t ed25519 -a 64 -f "$key_path" -C "${1:-developer-bootstrap}"
+    chmod 600 "$key_path"
+    chmod 644 "$key_path.pub"
+    log_info "Created $key_path; private key contents were not logged"
+    ;;
+  help | --help | -h) usage ;;
+  *)
+    log_error "Unknown command: $command_name"
+    usage
+    exit 2
+    ;;
+esac

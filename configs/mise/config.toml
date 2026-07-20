@@ -1,0 +1,8 @@
+[tools]
+node = "lts"
+python = "latest"
+go = "latest"
+
+[settings]
+idiomatic_version_file_enable_tools = ["node", "python"]
+

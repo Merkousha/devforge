@@ -1,0 +1,4 @@
+# Flatpak is not enabled by default. These IDs are documentation/inventory only.
+com.bitwarden.desktop
+md.obsidian.Obsidian
+
